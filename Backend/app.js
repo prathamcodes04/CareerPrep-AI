@@ -17,9 +17,10 @@ app.use(cors({
 
 /* require all the routes here */
 const authRouter = require("./src/routes/auth.routes")
+const interviewRouter = require("./src/routes/interview.routes")
 
 /* using all routes here */
 app.use("/api/auth", authRouter)
-
+app.use("/api/interview", interviewRouter)
 
 module.exports = app
