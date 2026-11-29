@@ -30,7 +30,7 @@ authRouter.get("/logout", authController.logoutUserController)
  * @description get current user login info
  * @access Public 
  */
-authRouter.get("/get-me", authController.getMeController)
+authRouter.get("/get-me", authMiddleware.authUser, authController.getMeController)
 
 
 module.exports = authRouter
