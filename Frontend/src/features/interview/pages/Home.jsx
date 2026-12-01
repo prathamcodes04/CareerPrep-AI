@@ -1,11 +1,13 @@
 import React, { useState, useRef } from 'react'
 import "../style/home.scss"
-import { useInterview } from '../hooks/useInterview.js'
 import { useNavigate } from 'react-router'
+import { useInterview } from '../hooks/useInterview.js'
 
 const Home = () => {
+    // destructurign custom hook
+    const {loading, generateReport, reports} = useInterview()
 
-    const { loading, generateReport,reports } = useInterview()
+    // two-way bindings
     const [ jobDescription, setJobDescription ] = useState("")
     const [ selfDescription, setSelfDescription ] = useState("")
     const resumeInputRef = useRef()
