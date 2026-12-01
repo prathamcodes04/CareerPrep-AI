@@ -18,6 +18,7 @@ export async function register({email, username, password}){
         return response.data
     }catch(err){
         console.log(err)
+        throw err;
     }
 }
 
@@ -30,23 +31,19 @@ export async function login({email, password}){
         return response.data
     }catch(err){
         console.log(err)
+        throw err;
     }
 }
 
 export async function logout(){
-    try {
-        const response = await api.get("/api/auth/logout")
+    const response = await api.get("/api/auth/logout")
 
-        return response.data
-    } catch (error) {
-        console.log(error)
-    }
+    return response.data
 }
 
 export async function getMe(){
     try {
         const response = await api.get("/api/auth/get-me")
-
         return response.data
     } catch (error) {
         console.log(error)

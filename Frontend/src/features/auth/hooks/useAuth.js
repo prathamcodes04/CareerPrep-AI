@@ -49,8 +49,8 @@ export const useAuth = () => {
         try {
            await logout()
            setUser(null) 
-        } catch (err) {
-            console.log(err)
+        }catch(error){
+            console.log(error)
         }finally{
             setLoading( false)
         }
@@ -58,11 +58,17 @@ export const useAuth = () => {
 
     useEffect(() => {
         const getAndSetUser = async() => {
-            // calls backend and get current users info from cookie
-            const data = await getMe()
-            // set current user
-            setUser(data.user)
-            setLoading(false)
+            try {
+                // calls backend and get current users info from cookie
+                const data = await getMe()
+                // set current user
+                setUser(data.user)
+            } catch (error) {
+                setUser(null)
+                console.log("User is not authenticated", error)
+            }finally{
+                setLoading(false)
+            }
         }
 
         getAndSetUser()
