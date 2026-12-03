@@ -67,7 +67,7 @@ export const useInterview = () => {
         setLoading(true)
         let response
         try{
-            response = generateResumePdf({interviewReportId})
+            response = await generateResumePdf({interviewReportId})
             const url = window.URL.createObjectURL(new Blob([ response ], {type: "application/pdf"}))
             const link = document.createElement("a")
             link.href = url
@@ -84,9 +84,9 @@ export const useInterview = () => {
     useEffect(() => {
         if(interviewId){
             getReportById(interviewId)
-        }else[
+        }else{
             getReports()
-        ]
+        }
     }, [interviewId])
 
     return {loading, report, reports, generateReport, getReportById, getReports, getResumePdf}
