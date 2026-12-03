@@ -3,7 +3,8 @@ import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview'
 import { useParams } from 'react-router'
 
-// t
+// import test data
+// import { mockInterviewReport } from '../../../data/mockInterviewReport'
 
 
 const NAV_ITEMS = [
@@ -59,68 +60,75 @@ const RoadMapDay = ({ day }) => (
 
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
-    const [ activeNav, setActiveNav ] = useState('technical')
+    const [ activeNav, setActiveNav ] = useState('technical') 
     const { report, getReportById, loading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
 
-    // const report = {
-    // matchScore: 85,
+    // mock testing
+    // const report = mockInterviewReport;
+    // const loading = false;
+    // const getResumePdf = () => {};
 
-    // technicalQuestions: [
-    //     {
-    //     question: "What is the difference between JavaScript var, let and const?",
-    //     intention: "To test your understanding of variable declarations and scope.",
-    //     answer: "var is function scoped, while let and const are block scoped. const prevents reassignment."
-    //     },
-    //     {
-    //     question: "Explain the React Virtual DOM.",
-    //     intention: "To evaluate your understanding of React rendering.",
-    //     answer: "The Virtual DOM is a lightweight representation of the real DOM. React compares changes and updates only the necessary parts."
-    //     },
-    //     {
-    //     question: "What is the difference between SQL and MongoDB?",
-    //     intention: "To assess database knowledge.",
-    //     answer: "SQL databases use relational tables, whereas MongoDB is a NoSQL document-oriented database."
-    //     }
-    // ],
+    /*
+    const report = {
+    matchScore: 85,
 
-    // behavioralQuestions: [
-    //     {
-    //     question: "Tell me about yourself.",
-    //     intention: "To evaluate communication and self-awareness.",
-    //     answer: "I am an EEE undergraduate interested in software development, full-stack engineering and AI."
-    //     },
-    //     {
-    //     question: "Describe a challenging project you worked on.",
-    //     intention: "To understand your problem-solving abilities.",
-    //     answer: "I worked on an AI-powered interview preparation platform using React, Node.js and Gemini API."
-    //     }
-    // ],
+    technicalQuestions: [
+        {
+        question: "What is the difference between JavaScript var, let and const?",
+        intention: "To test your understanding of variable declarations and scope.",
+        answer: "var is function scoped, while let and const are block scoped. const prevents reassignment."
+        },
+        {
+        question: "Explain the React Virtual DOM.",
+        intention: "To evaluate your understanding of React rendering.",
+        answer: "The Virtual DOM is a lightweight representation of the real DOM. React compares changes and updates only the necessary parts."
+        },
+        {
+        question: "What is the difference between SQL and MongoDB?",
+        intention: "To assess database knowledge.",
+        answer: "SQL databases use relational tables, whereas MongoDB is a NoSQL document-oriented database."
+        }
+    ],
 
-    // preparationPlan: [
-    //     {
-    //     day: 1,
-    //     focus: "JavaScript Fundamentals",
-    //     tasks: ["Revise closures and hoisting", "Practice promises and async/await", "Solve 5 coding questions"]
-    //     },
-    //     {
-    //     day: 2,
-    //     focus: "React Fundamentals",
-    //     tasks: ["Revise hooks", "Understand component lifecycle", "Build a small React application"]
-    //     },
-    //     {
-    //     day: 3,
-    //     focus: "Backend Development",
-    //     tasks: ["Revise Express.js", "Practice REST APIs", "Revise MongoDB queries"]
-    //     }
-    // ],
+    behavioralQuestions: [
+        {
+        question: "Tell me about yourself.",
+        intention: "To evaluate communication and self-awareness.",
+        answer: "I am an EEE undergraduate interested in software development, full-stack engineering and AI."
+        },
+        {
+        question: "Describe a challenging project you worked on.",
+        intention: "To understand your problem-solving abilities.",
+        answer: "I worked on an AI-powered interview preparation platform using React, Node.js and Gemini API."
+        }
+    ],
 
-    // skillGaps: [
-    //     { skill: "System Design", severity: "high" },
-    //     { skill: "DSA", severity: "medium" },
-    //     { skill: "AWS", severity: "low" }
-    // ]
-    // }
+    preparationPlan: [
+        {
+        day: 1,
+        focus: "JavaScript Fundamentals",
+        tasks: ["Revise closures and hoisting", "Practice promises and async/await", "Solve 5 coding questions"]
+        },
+        {
+        day: 2,
+        focus: "React Fundamentals",
+        tasks: ["Revise hooks", "Understand component lifecycle", "Build a small React application"]
+        },
+        {
+        day: 3,
+        focus: "Backend Development",
+        tasks: ["Revise Express.js", "Practice REST APIs", "Revise MongoDB queries"]
+        }
+    ],
+
+    skillGaps: [
+        { skill: "System Design", severity: "high" },
+        { skill: "DSA", severity: "medium" },
+        { skill: "AWS", severity: "low" }
+    ]
+    }
+    */
 
     useEffect(() => {
         if (interviewId) {
@@ -163,8 +171,12 @@ const Interview = () => {
                     </div>
                     <button
                         onClick={() => { getResumePdf(interviewId) }}
-                        className='button primary-button' >
-                        <svg height={"0.8rem"} style={{ marginRight: "0.8rem" }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10.6144 17.7956 11.492 15.7854C12.2731 13.9966 13.6789 12.5726 15.4325 11.7942L17.8482 10.7219C18.6162 10.381 18.6162 9.26368 17.8482 8.92277L15.5079 7.88394C13.7092 7.08552 12.2782 5.60881 11.5105 3.75894L10.6215 1.61673C10.2916.821765 9.19319.821767 8.8633 1.61673L7.97427 3.75892C7.20657 5.60881 5.77553 7.08552 3.97685 7.88394L1.63658 8.92277C.868537 9.26368.868536 10.381 1.63658 10.7219L4.0523 11.7942C5.80589 12.5726 7.21171 13.9966 7.99275 15.7854L8.8704 17.7956C9.20776 18.5682 10.277 18.5682 10.6144 17.7956ZM19.4014 22.6899 19.6482 22.1242C20.0882 21.1156 20.8807 20.3125 21.8695 19.8732L22.6299 19.5353C23.0412 19.3526 23.0412 18.7549 22.6299 18.5722L21.9121 18.2532C20.8978 17.8026 20.0911 16.9698 19.6586 15.9269L19.4052 15.3156C19.2285 14.8896 18.6395 14.8896 18.4628 15.3156L18.2094 15.9269C17.777 16.9698 16.9703 17.8026 15.956 18.2532L15.2381 18.5722C14.8269 18.7549 14.8269 19.3526 15.2381 19.5353L15.9985 19.8732C16.9874 20.3125 17.7798 21.1156 18.2198 22.1242L18.4667 22.6899C18.6473 23.104 19.2207 23.104 19.4014 22.6899Z"></path></svg>
+                        className='download-resume-btn'>
+                        <svg className='download-resume-btn__icon' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
                         Download Resume
                     </button>
                 </nav>
@@ -203,7 +215,7 @@ const Interview = () => {
 
                     {activeNav === 'roadmap' && (
                         <section>
-                            <div className='content-header'>
+                            <div className='content-header content-header--sticky'>
                                 <h2>Preparation Road Map</h2>
                                 <span className='content-header__count'>{report.preparationPlan.length}-day plan</span>
                             </div>

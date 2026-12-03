@@ -1,28 +1,26 @@
 import { useState } from 'react'
 import '../auth.form.scss'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth'
-import { useNavigate } from 'react-router'
 
 const Login = () => {
-  
-  const {loading, handleLogin} = useAuth();
+  const { loading, handleLogin } = useAuth()
   const navigate = useNavigate()
 
   // two-way binding
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-  const handleSubmit = async(event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    await handleLogin({email, password})
+    await handleLogin({ email, password })
     navigate("/")
   }
 
-  if(loading){
+  if (loading) {
     return (
-      <main>
-        <h1>Loading.......</h1>
+      <main className="auth-loading">
+        <h1>Loading...</h1>
       </main>
     )
   }
@@ -30,14 +28,15 @@ const Login = () => {
   return (
     <main className="auth-page">
       <section className="auth-form-card">
-        <h1>Login</h1>
-        <p className="auth-form-description">Testing login form</p>
+        <h1>Welcome back</h1>
+        <p className="auth-form-description">Log in to continue to your interview plan.</p>
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-form-group">
             <label htmlFor="email">Email</label>
             <input
-              onChange={(e) => {setEmail(e.target.value)}}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               type="email"
               id="email"
               name="email"
@@ -49,7 +48,8 @@ const Login = () => {
           <div className="auth-form-group">
             <label htmlFor="password">Password</label>
             <input
-              onChange={(e) => {setPassword(e.target.value)}}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               type="password"
               id="password"
               name="password"
@@ -60,10 +60,8 @@ const Login = () => {
           </div>
 
           <button className="auth-form-submit" type="submit">
-            Login
+            Log in
           </button>
-          
-
         </form>
 
         <p className="auth-form-footer">

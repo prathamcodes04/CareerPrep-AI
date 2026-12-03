@@ -3,42 +3,41 @@ import { Link, useNavigate } from 'react-router'
 import '../auth.form.scss'
 import { useAuth } from '../hooks/useAuth'
 
-
 const Register = () => {
-
-  const {loading, handleRegister} = useAuth()
+  const { loading, handleRegister } = useAuth()
   const navigate = useNavigate()
 
-  // two way binding
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  // two-way binding
+  const [username, setUsername] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-  const handleSubmit = async(event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    await handleRegister({username, email, password})
+    await handleRegister({ username, email, password })
     navigate("/")
   }
 
-  if(loading){
+  if (loading) {
     return (
-      <main>
-        <h1>Loading.......</h1>
+      <main className="auth-loading">
+        <h1>Loading...</h1>
       </main>
     )
   }
 
   return (
-    <main className="register-page">
-      <section className="register-card">
+    <main className="auth-page">
+      <section className="auth-form-card">
         <h1>Create an account</h1>
-        <p className="register-description">Testing registration form</p>
+        <p className="auth-form-description">Sign up to build your interview plan.</p>
 
-        <form className="register-form" onSubmit={handleSubmit}>
-          <div className="register-form-group">
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="auth-form-group">
             <label htmlFor="register-username">Username</label>
             <input
-              onChange={(e) => {setUsername(e.target.value)}}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
               type="text"
               id="register-username"
               name="username"
@@ -47,10 +46,11 @@ const Register = () => {
               required
             />
           </div>
-          <div className="register-form-group">
+          <div className="auth-form-group">
             <label htmlFor="register-email">Email</label>
             <input
-            onChange={(e) => {setEmail(e.target.value)}}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               type="email"
               id="register-email"
               name="email"
@@ -59,10 +59,11 @@ const Register = () => {
               required
             />
           </div>
-          <div className="register-form-group">
+          <div className="auth-form-group">
             <label htmlFor="register-password">Password</label>
             <input
-              onChange={(e) => {setPassword(e.target.value)}}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
               type="password"
               id="register-password"
               name="password"
@@ -72,12 +73,12 @@ const Register = () => {
             />
           </div>
 
-          <button className="register-submit" type="submit">
+          <button className="auth-form-submit" type="submit">
             Create account
           </button>
         </form>
 
-        <p className="register-footer">
+        <p className="auth-form-footer">
           Already have an account? <Link to="/login">Log in</Link>
         </p>
       </section>
