@@ -51,7 +51,10 @@ async function getInterviewReportByIdController(req, res){
 
     const interviewReport = await interviewReportModel.findOne({
         _id: interviewId,
-        user: req.user.id
+        $or: [
+            {user: req.user.id},
+            {users: req.user.id}
+        ]
     })
 
     if(!interviewReport){
@@ -72,11 +75,14 @@ async function getInterviewReportByIdController(req, res){
  */
 async function getAllInterviewReportsController(req, res){
     const interviewReports = await interviewReportModel.find({
-        user: req.user.id
+        $or: [
+            {user: req.user.id},
+            {users: req.user.id}
+        ]
     }).sort({
         createdAt: -1
     }).select(
-        "-resume -selfDescription -jobDescription -_v -technicalQuestions -behvioralQuestions -skillGaps -preparationPlan"
+        "-resume -selfDescription -jobDescription -_v -technicalQuestions -behavioralQuestions -behaviorlQuestions -skillGaps -preparationPlan"
     )
 
     res.status(200).json({

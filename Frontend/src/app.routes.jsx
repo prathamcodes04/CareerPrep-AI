@@ -21,7 +21,7 @@ export const router = createBrowserRouter([
     {
         path: "/interview/:interviewId",
         element: <Protected><Interview /></Protected>
-    },
+    }
     // testing
     // {
     //     path: "/interview-preview",

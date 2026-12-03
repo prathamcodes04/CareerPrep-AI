@@ -145,6 +145,10 @@ const Interview = () => {
         )
     }
 
+    const behavioralQuestions = Array.isArray(report.behavioralQuestions) && report.behavioralQuestions.length
+        ? report.behavioralQuestions
+        : Array.isArray(report.behaviorlQuestions) ? report.behaviorlQuestions : []
+
     const scoreColor =
         report.matchScore >= 80 ? 'score--high' :
             report.matchScore >= 60 ? 'score--mid' : 'score--low'
@@ -203,10 +207,10 @@ const Interview = () => {
                         <section>
                             <div className='content-header'>
                                 <h2>Behavioral Questions</h2>
-                                <span className='content-header__count'>{report.behavioralQuestions.length} questions</span>
+                                <span className='content-header__count'>{behavioralQuestions.length} questions</span>
                             </div>
                             <div className='q-list'>
-                                {report.behavioralQuestions.map((q, i) => (
+                                {behavioralQuestions.map((q, i) => (
                                     <QuestionCard key={i} item={q} index={i} />
                                 ))}
                             </div>

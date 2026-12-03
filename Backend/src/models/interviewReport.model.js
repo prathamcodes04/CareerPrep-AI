@@ -14,7 +14,7 @@ const mongoose = require("mongoose")
  *     answer: String
  * }]
  * 
- * behvioralQuestions: [{
+ * behavioralQuestions: [{
  *     question: String, 
  *     intention: String,
  *     answer: String
@@ -116,9 +116,20 @@ const interviewReportSchema = new mongoose.Schema({
         max: 100,
     },
     technicalQuestions: [technicalQuestionSchema],
-    behaviorlQuestions: [behavioralQuestionSchema],
+    behavioralQuestions: {
+        type: [behavioralQuestionSchema],
+        default: undefined
+    },
+    behaviorlQuestions: {
+        type: [behavioralQuestionSchema],
+        default: undefined
+    },
     skillGaps: [skillGapSchema],
     preparationPlan: [preparationPlanSchemna],
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    },
     users: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "users"

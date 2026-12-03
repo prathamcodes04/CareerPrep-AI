@@ -38,30 +38,30 @@ const FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
 function buildPrompt({ resume, selfDescription, jobDescription }) {
     return `
-You are an expert technical interviewer and career coach.
-Analyze the candidate against the job description and generate a personalized interview preparation report.
+    You are an expert technical interviewer and career coach.
+    Analyze the candidate against the job description and generate a personalized interview preparation report.
 
-## CANDIDATE RESUME
-${resume}
+    ## CANDIDATE RESUME
+    ${resume}
 
-## CANDIDATE SELF DESCRIPTION
-${selfDescription}
+    ## CANDIDATE SELF DESCRIPTION
+    ${selfDescription}
 
-## JOB DESCRIPTION
-${jobDescription}
+    ## JOB DESCRIPTION
+    ${jobDescription}
 
-## INSTRUCTIONS
-1. title: the exact job title from the job description.
-2. matchScore: an honest score from 0 to 100 based only on what is in the resume and self description.
-3. technicalQuestions: exactly 5 questions based on the job's technologies and the candidate's projects.
-   Keep "intention" to one sentence and "answer" to 3-4 sentences.
-4. behavioralQuestions: exactly 3 questions (teamwork, failure/learning, ownership).
-   Keep "intention" to one sentence and "answer" to 3-4 sentences using the STAR method.
-5. skillGaps: only real gaps, with severity low/medium/high.
-6. preparationPlan: a 7-day plan, with 3 short tasks per day. Prioritize high-severity gaps first.
+    ## INSTRUCTIONS
+    1. title: the exact job title from the job description.
+    2. matchScore: an honest score from 0 to 100 based only on what is in the resume and self description.
+    3. technicalQuestions: exactly 5 questions based on the job's technologies and the candidate's projects.
+    Keep "intention" to one sentence and "answer" to 3-4 sentences.
+    4. behavioralQuestions: exactly 3 questions (teamwork, failure/learning, ownership).
+    Keep "intention" to one sentence and "answer" to 3-4 sentences using the STAR method.
+    5. skillGaps: only real gaps, with severity low/medium/high.
+    6. preparationPlan: a 7-day plan, with 3 short tasks per day. Prioritize high-severity gaps first.
 
-Be specific to this candidate. Never invent experience. Keep every answer concise.
-`
+    Be specific to this candidate. Never invent experience. Keep every answer concise.
+    `
 }
 
 async function callGemini(model, prompt) {
