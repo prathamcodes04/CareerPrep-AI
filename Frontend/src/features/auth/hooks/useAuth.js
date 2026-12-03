@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { AuthContext } from "../context/auth.context";
+import { AuthContext } from "../auth.context";
 import {login, register, logout} from "../services/auth.api";
 import { useEffect } from "react";
 import { getMe } from "../services/auth.api";

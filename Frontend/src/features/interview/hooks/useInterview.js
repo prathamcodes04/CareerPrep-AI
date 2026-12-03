@@ -4,7 +4,6 @@ import { InterviewContext } from "../interview.context";
 import { useParams } from "react-router";
 
 
-
 // custom hook
 export const useInterview = () => {
     //accessing data provided by InterviewContext
@@ -54,7 +53,7 @@ export const useInterview = () => {
         let response
         try {
             response = await getAllInterviewReports()
-            setReports(response.interviewReport)
+            setReports(response.interviewReports)
         } catch (error) {
             console.log(error)
         }finally{

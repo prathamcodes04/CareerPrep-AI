@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import '../style/interview.scss'
-// import { useInterview } from '../hooks/useInterview.js'
+import { useInterview } from '../hooks/useInterview'
 import { useParams } from 'react-router'
-
 
 
 const NAV_ITEMS = [
@@ -59,74 +58,67 @@ const RoadMapDay = ({ day }) => (
 // ── Main Component ────────────────────────────────────────────────────────────
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
-    // const { report, getReportById, loading, getResumePdf } = useInterview()
-    // const { interviewId } = useParams()
-
+    const { report, getReportById, loading, getResumePdf } = useInterview()
     const { interviewId } = useParams()
 
-const loading = false
+    // const report = {
+    // matchScore: 85,
 
-const getReportById = () => {}
-const getResumePdf = () => {}
+    // technicalQuestions: [
+    //     {
+    //     question: "What is the difference between JavaScript var, let and const?",
+    //     intention: "To test your understanding of variable declarations and scope.",
+    //     answer: "var is function scoped, while let and const are block scoped. const prevents reassignment."
+    //     },
+    //     {
+    //     question: "Explain the React Virtual DOM.",
+    //     intention: "To evaluate your understanding of React rendering.",
+    //     answer: "The Virtual DOM is a lightweight representation of the real DOM. React compares changes and updates only the necessary parts."
+    //     },
+    //     {
+    //     question: "What is the difference between SQL and MongoDB?",
+    //     intention: "To assess database knowledge.",
+    //     answer: "SQL databases use relational tables, whereas MongoDB is a NoSQL document-oriented database."
+    //     }
+    // ],
 
-const report = {
-  matchScore: 85,
+    // behavioralQuestions: [
+    //     {
+    //     question: "Tell me about yourself.",
+    //     intention: "To evaluate communication and self-awareness.",
+    //     answer: "I am an EEE undergraduate interested in software development, full-stack engineering and AI."
+    //     },
+    //     {
+    //     question: "Describe a challenging project you worked on.",
+    //     intention: "To understand your problem-solving abilities.",
+    //     answer: "I worked on an AI-powered interview preparation platform using React, Node.js and Gemini API."
+    //     }
+    // ],
 
-  technicalQuestions: [
-    {
-      question: "What is the difference between JavaScript var, let and const?",
-      intention: "To test your understanding of variable declarations and scope.",
-      answer: "var is function scoped, while let and const are block scoped. const prevents reassignment."
-    },
-    {
-      question: "Explain the React Virtual DOM.",
-      intention: "To evaluate your understanding of React rendering.",
-      answer: "The Virtual DOM is a lightweight representation of the real DOM. React compares changes and updates only the necessary parts."
-    },
-    {
-      question: "What is the difference between SQL and MongoDB?",
-      intention: "To assess database knowledge.",
-      answer: "SQL databases use relational tables, whereas MongoDB is a NoSQL document-oriented database."
-    }
-  ],
+    // preparationPlan: [
+    //     {
+    //     day: 1,
+    //     focus: "JavaScript Fundamentals",
+    //     tasks: ["Revise closures and hoisting", "Practice promises and async/await", "Solve 5 coding questions"]
+    //     },
+    //     {
+    //     day: 2,
+    //     focus: "React Fundamentals",
+    //     tasks: ["Revise hooks", "Understand component lifecycle", "Build a small React application"]
+    //     },
+    //     {
+    //     day: 3,
+    //     focus: "Backend Development",
+    //     tasks: ["Revise Express.js", "Practice REST APIs", "Revise MongoDB queries"]
+    //     }
+    // ],
 
-  behavioralQuestions: [
-    {
-      question: "Tell me about yourself.",
-      intention: "To evaluate communication and self-awareness.",
-      answer: "I am an EEE undergraduate interested in software development, full-stack engineering and AI."
-    },
-    {
-      question: "Describe a challenging project you worked on.",
-      intention: "To understand your problem-solving abilities.",
-      answer: "I worked on an AI-powered interview preparation platform using React, Node.js and Gemini API."
-    }
-  ],
-
-  preparationPlan: [
-    {
-      day: 1,
-      focus: "JavaScript Fundamentals",
-      tasks: ["Revise closures and hoisting", "Practice promises and async/await", "Solve 5 coding questions"]
-    },
-    {
-      day: 2,
-      focus: "React Fundamentals",
-      tasks: ["Revise hooks", "Understand component lifecycle", "Build a small React application"]
-    },
-    {
-      day: 3,
-      focus: "Backend Development",
-      tasks: ["Revise Express.js", "Practice REST APIs", "Revise MongoDB queries"]
-    }
-  ],
-
-  skillGaps: [
-    { skill: "System Design", severity: "high" },
-    { skill: "DSA", severity: "medium" },
-    { skill: "AWS", severity: "low" }
-  ]
-}
+    // skillGaps: [
+    //     { skill: "System Design", severity: "high" },
+    //     { skill: "DSA", severity: "medium" },
+    //     { skill: "AWS", severity: "low" }
+    // ]
+    // }
 
     useEffect(() => {
         if (interviewId) {
