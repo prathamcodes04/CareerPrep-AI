@@ -1,5 +1,5 @@
 const pdfParse = require("pdf-parse")
-const generateInterviewReport = require("../services/ai.services")
+const {generateInterviewReport, generateResumePdf} = require("../services/ai.services")
 const interviewReportModel = require("../models/interviewReport.model")
 
 /**
@@ -98,9 +98,7 @@ async function getAllInterviewReportsController(req, res){
 async function generateResumePdfController(req, res){
     const {interviewReportId} = req.params
 
-    const interviewReport = await interviewReportModel.findById({
-        interviewReportId
-    })
+    const interviewReport = await interviewReportModel.findById(interviewReportId)
 
     if(!interviewReport){
         return res.status(404).json({
@@ -110,11 +108,15 @@ async function generateResumePdfController(req, res){
 
     const {resume, selfDescription, jobDescription} = interviewReport
 
-    const pdfBuffer = await generateResumePdfController({resume, selfDescription, jobDescription})
+    const pdfBuffer = await generateResumePdf({
+        resume, 
+        selfDescription, 
+        jobDescription
+    })
 
     res.set({
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filname=resume_${interviewReportId}.pdf`
+        "Content-Disposition": `attachment; filename=resume_${interviewReportId}.pdf`
     })
 
     res.send(pdfBuffer)
