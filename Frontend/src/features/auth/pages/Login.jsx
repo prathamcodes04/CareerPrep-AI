@@ -10,11 +10,17 @@ const Login = () => {
   // two-way binding
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    await handleLogin({ email, password })
-    navigate("/")
+    setError("")
+    try {
+      await handleLogin({ email, password })
+      navigate("/")
+    } catch (error) {
+      setError(error.response?.data?.message || "Login failed. Please check your credentials and try again.")
+    }
   }
 
   if (loading) {
@@ -30,6 +36,7 @@ const Login = () => {
       <section className="auth-form-card">
         <h1>Welcome back</h1>
         <p className="auth-form-description">Log in to continue to your interview plan.</p>
+        {error && <p className="auth-form-error" role="alert">{error}</p>}
 
         <form className="auth-form" onSubmit={handleSubmit}>
           <div className="auth-form-group">
