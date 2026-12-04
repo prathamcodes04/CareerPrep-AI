@@ -84,7 +84,7 @@ export default function Landing() {
               />
             </svg>
             <span className="nav__name">
-              CareerPrep<span className="nav__ai">AI</span>
+              CareerPrep AI
             </span>
           </Link>
 
