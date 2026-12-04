@@ -67,13 +67,15 @@ export const useInterview = () => {
         setLoading(true)
         let response
         try{
-            response = await generateResumePdf({interviewReportId})
+            response = await generateResumePdf(interviewReportId)
             const url = window.URL.createObjectURL(new Blob([ response ], {type: "application/pdf"}))
             const link = document.createElement("a")
             link.href = url
             link.setAttribute("download", `resume_${interviewReportId}.pdf`)
             document.body.appendChild(link)
             link.click()
+            link.remove()
+            window.setTimeout(() => window.URL.revokeObjectURL(url), 1000)
         }catch (error) {
             console.log(error)
         } finally {
