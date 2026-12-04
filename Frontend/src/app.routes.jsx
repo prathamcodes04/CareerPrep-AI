@@ -17,6 +17,10 @@ export const router = createBrowserRouter([
     },
     {
         path: "/",
+        element: <Landing />
+    },
+    {
+        path: "/home",
         element: <Protected><Home /></Protected>
     },
     {

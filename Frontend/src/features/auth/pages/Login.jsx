@@ -17,7 +17,7 @@ const Login = () => {
     setError("")
     try {
       await handleLogin({ email, password })
-      navigate("/")
+      navigate("/home")
     } catch (error) {
       setError(error.response?.data?.message || "Login failed. Please check your credentials and try again.")
     }
