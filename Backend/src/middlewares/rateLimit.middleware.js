@@ -1,14 +1,15 @@
-const {rateLimit} = require("express-rate-limit")
+
+const { rateLimit } = require("express-rate-limit")
 
 // Login: maximum 5 failed attempts in 15 minutes
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 2,
+    limit: 5,
     standardHeaders: true,
     legacyHeaders: false,
     skipSuccessfulRequests: true,
     message: {
-        message: "Too many login attempts. Please try again after 15 minutes   "
+        message: "Too many login attempts. Please try again after 15 minutes."
     }
 })
 
@@ -19,11 +20,12 @@ const registerLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: {
-        message: "Too many registration attempts. Please try again after an hour"
+        message: "Too many registration attempts. Please try again after an hour."
     }
 })
 
-// Login: maximum 3 request per user in 15 minutes
+// Interview generation: maximum 3 requests per user in 15 minutes
+// This limiter runs AFTER authUser, so each account gets its own quota.
 const interviewGenerationLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 3,
@@ -31,9 +33,12 @@ const interviewGenerationLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
     message: {
-        message: "You have reached the interview generation limit.. Please try again after 15 minutes   "
+        message: "You have reached the interview generation limit. Please try again after 15 minutes."
     }
 })
 
-
-module.exports = {loginLimiter, registerLimiter, interviewGenerationLimiter}
+module.exports = {
+    loginLimiter,
+    registerLimiter,
+    interviewGenerationLimiter
+}
