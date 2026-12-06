@@ -1,12 +1,13 @@
-// ── Shared Variables (mirrors interview.scss / home.scss theme) ──────────────
-$bg-page: #0d1117;
-$bg-card: #161b22;
-$bg-panel: #1c2230;
-$bg-input: #1e2535;
-$border-color: #2a3348;
-$text-primary: #e6edf3;
-$text-muted: #7d8590;
-$accent: #ff2d78;
+// ── Shared Variables (demo-aligned theme) ───────────────────────────────────
+$bg-page: #080d19;
+$bg-card: rgba(15, 23, 42, 0.82);
+$bg-panel: #111827;
+$bg-input: #080d19;
+$border-color: rgba(148, 163, 184, 0.15);
+$text-primary: #f8fafc;
+$text-muted: #94a3b8;
+$accent: #635bff;
+$accent-alt: #818cf8;
 $font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
 // ── Page Shell ───────────────────────────────────────────────────────────────
@@ -20,6 +21,32 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, s
     background-color: $bg-page;
     color: $text-primary;
     font-family: $font-stack;
+    position: relative;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.14;
+        pointer-events: none;
+    }
+
+    &::before {
+        background: $accent;
+        top: -220px;
+        left: -180px;
+    }
+
+    &::after {
+        background: #0ea5e9;
+        bottom: -220px;
+        right: -150px;
+    }
 }
 
 // ── Card ─────────────────────────────────────────────────────────────────────
@@ -30,6 +57,10 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, s
     background-color: $bg-card;
     border: 1px solid $border-color;
     border-radius: 1rem;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 1;
 
     h1 {
         margin: 0 0 0.4rem;
@@ -102,9 +133,9 @@ $font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, s
     width: 100%;
     margin-top: 0.4rem;
     padding: 0.8rem 0.75rem;
-    border: 1px solid rgba($accent, 0.55);
+    border: 1px solid transparent;
     border-radius: 0.6rem;
-    background: linear-gradient(135deg, $accent, #d91c61);
+    background: linear-gradient(135deg, $accent, #3b82f6);
     box-shadow: 0 4px 14px rgba($accent, 0.18);
     color: #fff;
     font-family: $font-stack;

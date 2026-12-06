@@ -5,6 +5,7 @@ import Protected from "./features/auth/components/Protected";
 import Home from "./features/interview/pages/home";
 import Interview from "./features/interview/pages/Interview";
 import Landing from "./features/landing/pages/landing";
+import Demo from "./features/demo/pages/demo";
 
 export const router = createBrowserRouter([
     {
@@ -35,5 +36,9 @@ export const router = createBrowserRouter([
     {
         path: "/landing",
         element: <Landing />
+    },
+    {
+        path: "/demo",
+        element: <Demo />
     }
 ])

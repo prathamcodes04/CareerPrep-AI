@@ -1,0 +1,140 @@
+
+import { useState } from "react";
+import "../../demo/style/demo.scss"
+
+function Demo() {
+    const [email, setEmail] = useState("");
+    const [submitted, setSubmitted] = useState(false);
+    const [error, setError] = useState("");
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (!email.trim()) {
+            setError("Please enter your email address.");
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setError("Please enter a valid email address.");
+            return;
+        }
+
+        // UI demonstration only.
+        // Connect this to your backend waitlist API to save emails.
+        setSubmitted(true);
+        setError("");
+    };
+
+    return (
+        <main className="demo-page">
+            <div className="demo-glow demo-glow-one"></div>
+            <div className="demo-glow demo-glow-two"></div>
+
+            <nav className="demo-nav">
+                <a href="/" className="demo-logo">
+                    <span className="logo-icon">C</span>
+                    <span>CareerPrep<span className="logo-highlight">AI</span></span>
+                </a>
+
+                <span className="launch-badge">
+                    <span className="status-dot"></span>
+                    Launching soon
+                </span>
+            </nav>
+
+            <section className="demo-content">
+                <div className="demo-tag">
+                    <span>✦</span> THE FUTURE OF INTERVIEW PREPARATION
+                </div>
+
+                <h1>
+                    Your next career move
+                    <span> starts here.</span>
+                </h1>
+
+                <p className="demo-description">
+                    We're building a smarter way to prepare for your dream job.
+                    Get AI-powered interview insights, personalized questions,
+                    and resume feedback — all in one place.
+                </p>
+
+                <div className="demo-features">
+                    <div className="feature-item">
+                        <span className="feature-icon">✧</span>
+                        <span>AI-powered interview reports</span>
+                    </div>
+
+                    <div className="feature-item">
+                        <span className="feature-icon">⌁</span>
+                        <span>Personalized preparation plans</span>
+                    </div>
+
+                    <div className="feature-item">
+                        <span className="feature-icon">◈</span>
+                        <span>Smart resume analysis</span>
+                    </div>
+                </div>
+
+                <div className="waitlist-card">
+                    {!submitted ? (
+                        <>
+                            <div className="waitlist-heading">
+                                <h2>Be the first to know.</h2>
+                                <p>
+                                    Join the waitlist and get notified when
+                                    CareerPrep-AI goes live.
+                                </p>
+                            </div>
+
+                            <form onSubmit={handleSubmit}>
+                                <div className="email-input-wrapper">
+                                    <span className="email-icon">✉</span>
+
+                                    <input
+                                        type="email"
+                                        placeholder="Enter your email address"
+                                        value={email}
+                                        onChange={(e) => {
+                                            setEmail(e.target.value);
+                                            setError("");
+                                        }}
+                                    />
+
+                                    <button type="submit">
+                                        Join waitlist <span>→</span>
+                                    </button>
+                                </div>
+
+                                {error && (
+                                    <p className="form-error">{error}</p>
+                                )}
+                            </form>
+
+                            <p className="privacy-note">
+                                🔒 No spam. Just launch updates and early access.
+                            </p>
+                        </>
+                    ) : (
+                        <div className="success-message">
+                            <div className="success-icon">✓</div>
+                            <h2>You're on the list!</h2>
+                            <p>
+                                Thanks for your interest. We'll notify you
+                                when CareerPrep-AI is ready.
+                            </p>
+                            <span>{email}</span>
+                        </div>
+                    )}
+                </div>
+
+                <div className="demo-footer">
+                    <span>Built for your next opportunity.</span>
+                    <span>© 2026 CareerPrep-AI</span>
+                </div>
+            </section>
+        </main>
+    );
+}
+
+export default Demo;

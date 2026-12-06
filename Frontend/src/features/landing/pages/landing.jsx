@@ -6,6 +6,7 @@ import "../style/landing.scss";
 const APP_NAME = "CareerPrep AI";
 const LOGIN_PATH = "/login";
 const REGISTER_PATH = "/register";
+const DEMO_PATH = "/demo";
 // ------------------------------------------
 
 const features = [
@@ -53,6 +54,7 @@ export default function Landing() {
 
   return (
     <div className="landing">
+      {/* Header */}
       <header className="nav">
         <div className="nav__inner">
           <Link to="/" className="nav__brand" onClick={close}>
@@ -65,8 +67,8 @@ export default function Landing() {
             >
               <defs>
                 <linearGradient id="cp-grad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#ff4d8d" />
-                  <stop offset="1" stopColor="#d9205f" />
+                  <stop offset="0" stopColor="#635bff" />
+                  <stop offset="1" stopColor="#2998ff" />
                 </linearGradient>
               </defs>
               <rect width="32" height="32" rx="9" fill="url(#cp-grad)" />
@@ -77,7 +79,7 @@ export default function Landing() {
               <path
                 d="M12 15l3 3 5-6"
                 fill="none"
-                stroke="#e0236a"
+                stroke="#635bff"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -104,8 +106,11 @@ export default function Landing() {
               <Link to={LOGIN_PATH} className="btn btn--ghost" onClick={close}>
                 Log in
               </Link>
-              <Link to={REGISTER_PATH} className="btn btn--solid" onClick={close}>
+              <Link to={REGISTER_PATH} className="btn btn--ghost" onClick={close}>
                 Register
+              </Link>
+              <Link to={DEMO_PATH} className="btn btn--solid" onClick={close}>
+                Create Free Plan
               </Link>
             </div>
           </nav>

@@ -1,0 +1,347 @@
+
+.demo-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #080d19;
+    color: #f8fafc;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    padding: 0 8%;
+}
+
+.demo-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.demo-glow-one {
+    background: #635bff;
+    top: 10%;
+    left: -200px;
+}
+
+.demo-glow-two {
+    background: #0ea5e9;
+    bottom: -200px;
+    right: -100px;
+}
+
+.demo-nav {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demo-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #635bff, #2998ff);
+    font-size: 20px;
+}
+
+.logo-highlight {
+    color: #818cf8;
+}
+
+.launch-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 30px;
+    color: #c7d2fe;
+    background: rgba(99, 91, 255, 0.08);
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.demo-content {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 75px 0 35px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.demo-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #a5b4fc;
+    background: rgba(99, 91, 255, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    border-radius: 30px;
+    padding: 10px 17px;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    font-weight: 600;
+}
+
+.demo-content h1 {
+    margin: 28px 0 18px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 750;
+}
+
+.demo-content h1 span {
+    display: block;
+    background: linear-gradient(90deg, #818cf8, #38bdf8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.demo-description {
+    max-width: 610px;
+    margin: 0 auto;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.demo-features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px 25px;
+    margin: 32px 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.feature-icon {
+    color: #818cf8;
+    font-size: 19px;
+}
+
+.waitlist-card {
+    max-width: 580px;
+    margin: 35px auto 0;
+    padding: 30px;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 18px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(15px);
+}
+
+.waitlist-heading h2,
+.success-message h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.waitlist-heading p,
+.success-message p {
+    margin: 0 0 22px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.email-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px;
+    background: #080d19;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    transition: border-color 0.2s;
+
+    &:focus-within {
+        border-color: #818cf8;
+    }
+
+    .email-icon {
+        padding-left: 10px;
+        color: #64748b;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #fff;
+        padding: 12px 2px;
+        font-size: 13px;
+
+        &::placeholder {
+            color: #64748b;
+        }
+    }
+
+    button {
+        border: none;
+        border-radius: 7px;
+        padding: 12px 17px;
+        background: linear-gradient(135deg, #635bff, #3b82f6);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s;
+
+        span {
+            margin-left: 5px;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    }
+}
+
+.form-error {
+    color: #f87171;
+    font-size: 12px;
+    margin: 10px 0 0;
+}
+
+.privacy-note {
+    color: #64748b;
+    font-size: 11px;
+    margin: 17px 0 0;
+}
+
+.success-message {
+    text-align: center;
+    padding: 12px 0;
+
+    .success-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: rgba(74, 222, 128, 0.12);
+        color: #4ade80;
+        font-size: 25px;
+    }
+
+    p {
+        margin-bottom: 12px;
+    }
+
+    span {
+        color: #a5b4fc;
+        font-size: 13px;
+    }
+}
+
+.demo-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 55px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #64748b;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .demo-page {
+        padding: 0 5%;
+    }
+
+    .demo-nav {
+        padding: 20px 0;
+    }
+
+    .demo-logo {
+        font-size: 17px;
+    }
+
+    .launch-badge {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .demo-content {
+        padding-top: 65px;
+    }
+
+    .demo-content h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .demo-description {
+        font-size: 14px;
+    }
+
+    .demo-features {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .waitlist-card {
+        padding: 22px 17px;
+    }
+
+    .email-input-wrapper {
+        flex-wrap: wrap;
+
+        input {
+            width: 70%;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+
+    .demo-footer {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 40px;
+    }
+}

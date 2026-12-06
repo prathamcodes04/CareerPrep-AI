@@ -1,17 +1,17 @@
 // ── Variables ────────────────────────────────────────────────────────────────
-$bg-page:        #0d1117;
-$bg-card:        #161b22;
-$bg-panel:       #1c2230;
-$bg-input:       #1e2535;
-$border-color:   #2a3348;
-$text-primary:   #e6edf3;
-$text-muted:     #7d8590;
-$accent:         #ff2d78;
-$accent-alt:     #ff6b9d;
-$badge-required: #ff2d78;
-$badge-best:     #ff2d78;
-$info-bg:        #1b2a4a;
-$info-border:    #2d4a7a;
+$bg-page:        #080d19;
+$bg-card:        rgba(15, 23, 42, 0.82);
+$bg-panel:       #111827;
+$bg-input:       #080d19;
+$border-color:   rgba(148, 163, 184, 0.15);
+$text-primary:   #f8fafc;
+$text-muted:     #94a3b8;
+$accent:         #635bff;
+$accent-alt:     #818cf8;
+$badge-required: #818cf8;
+$badge-best:     #818cf8;
+$info-bg:        rgba(99, 91, 255, 0.12);
+$info-border:    rgba(129, 140, 248, 0.25);
 $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
 // ── Page Shell ───────────────────────────────────────────────────────────────
@@ -28,6 +28,37 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     justify-content: center;
     padding: 3rem 1.5rem;
     gap: 2rem;
+    position: relative;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 450px;
+        height: 450px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.12;
+        pointer-events: none;
+    }
+
+    &::before {
+        background: $accent;
+        top: -260px;
+        left: -220px;
+    }
+
+    &::after {
+        background: #0ea5e9;
+        bottom: -280px;
+        right: -180px;
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
 }
 
 // ── Page Header ──────────────────────────────────────────────────────────────
@@ -62,6 +93,8 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     border: 1px solid $border-color;
     border-radius: 1rem;
     overflow: hidden;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.24);
 
     &__body {
         display: flex;
@@ -301,12 +334,12 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, $accent 0%, darken($accent, 10%) 100%);
+    background: linear-gradient(135deg, $accent 0%, #3b82f6 100%);
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0.65rem;
     cursor: pointer;
     transition: opacity 0.2s, transform 0.1s;
     font-family: $font-stack;
