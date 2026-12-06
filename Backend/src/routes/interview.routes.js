@@ -2,12 +2,7 @@ const express = require("express")
 const authMiddleware = require("../middlewares/auth.middleware")
 const interviewController = require("../controllers/interview.controller")
 const upload = require("../middlewares/file.middleware")
-<<<<<<< HEAD
-const {interviewGenerationLimiter} = require("../middlewares/rateLimit.middleware")
-
-=======
 const { interviewGenerationLimiter } = require("../middlewares/rateLimit.middleware")
->>>>>>> 5cea66ca186237dd67fc2c21f41b1d5e2afb903c
 
 const interviewRouter = express.Router()
 
@@ -22,9 +17,6 @@ const interviewRouter = express.Router()
  * 3. Process the uploaded resume.
  * 4. Generate and save the report.
  */
-<<<<<<< HEAD
-interviewRouter.post("/", authMiddleware.authUser, interviewGenerationLimiter, upload.single("resume"),interviewController.generateInterviewReportController,)
-=======
 interviewRouter.post(
     "/",
     authMiddleware.authUser,
@@ -32,7 +24,6 @@ interviewRouter.post(
     upload.single("resume"),
     interviewController.generateInterviewReportController
 )
->>>>>>> 5cea66ca186237dd67fc2c21f41b1d5e2afb903c
 
 /**
  * @route GET /api/interview/report/:interviewId

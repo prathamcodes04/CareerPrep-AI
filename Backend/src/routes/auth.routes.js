@@ -2,14 +2,8 @@ const express = require('express')
 const authController = require("../controllers/auth.controller")
 const authMiddleware = require("../middlewares/auth.middleware")
 const {
-<<<<<<< HEAD
     loginLimiter, 
-    registerLimiter,
-    interviewGenerationLimiter
-=======
-    loginLimiter,
     registerLimiter
->>>>>>> 5cea66ca186237dd67fc2c21f41b1d5e2afb903c
 } = require("../middlewares/rateLimit.middleware")
 
 const authRouter = express.Router()
