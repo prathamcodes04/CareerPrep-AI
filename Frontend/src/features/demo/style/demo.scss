@@ -235,6 +235,12 @@
             transform: translateY(-2px);
             opacity: 0.9;
         }
+
+        &:disabled {
+            cursor: wait;
+            opacity: 0.7;
+            transform: none;
+        }
     }
 }
 

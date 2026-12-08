@@ -1,29 +1,45 @@
 
 import { useState } from "react";
 import "../../demo/style/demo.scss"
+import { joinWaitlist } from "../services/demo.api";
 
 function Demo() {
     const [email, setEmail] = useState("");
     const [submitted, setSubmitted] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async(e) => {
         e.preventDefault();
 
+        // check empty email
         if (!email.trim()) {
             setError("Please enter your email address.");
             return;
         }
 
+        // validate email format
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             setError("Please enter a valid email address.");
             return;
         }
 
-        // UI demonstration only.
-        // Connect this to your backend waitlist API to save emails.
-        setSubmitted(true);
         setError("");
+        setIsSubmitting(true);
+
+        try {
+            const normalizedEmail = email.trim();
+            await joinWaitlist(normalizedEmail);
+            setEmail(normalizedEmail);
+            setSubmitted(true);
+        } catch (requestError) {
+            setError(
+                requestError.response?.data?.message ||
+                "Unable to join the waitlist right now. Please try again."
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -87,27 +103,31 @@ function Demo() {
                                 </p>
                             </div>
 
-                            <form onSubmit={handleSubmit}>
+                            <form onSubmit={handleSubmit} noValidate>
                                 <div className="email-input-wrapper">
                                     <span className="email-icon">✉</span>
 
                                     <input
                                         type="email"
+                                        autoComplete="email"
+                                        required
                                         placeholder="Enter your email address"
                                         value={email}
+                                        aria-invalid={Boolean(error)}
+                                        aria-describedby={error ? "waitlist-error" : undefined}
                                         onChange={(e) => {
                                             setEmail(e.target.value);
                                             setError("");
                                         }}
                                     />
 
-                                    <button type="submit">
-                                        Join waitlist <span>→</span>
+                                    <button type="submit" disabled={isSubmitting}>
+                                        {isSubmitting ? "Joining..." : <>Join waitlist <span>→</span></>}
                                     </button>
                                 </div>
 
                                 {error && (
-                                    <p className="form-error">{error}</p>
+                                    <p className="form-error" id="waitlist-error" role="alert">{error}</p>
                                 )}
                             </form>
 
