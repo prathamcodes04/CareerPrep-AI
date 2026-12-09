@@ -102,6 +102,7 @@ export default function Landing() {
           <nav id="nav-menu" className={`nav__menu ${open ? "is-open" : ""}`}>
             <a href="#features" onClick={close}>Features</a>
             <a href="#how" onClick={close}>How it works</a>
+            <a href="#pricing" onClick={close}>Pricing</a>
             <div className="nav__actions">
               <Link to={LOGIN_PATH} className="btn btn--ghost" onClick={close}>
                 Log in
@@ -186,11 +187,125 @@ export default function Landing() {
             ))}
           </ol>
         </section>
+        
+        {/* Pricing Section */}
+        <section id="pricing" className="pricing-section">
+          <div className="pricing-heading">
+            <span className="pricing-eyebrow">SIMPLE & TRANSPARENT PRICING</span>
+            <h2>Choose your preparation plan</h2>
+            <p>
+              Start free, experience the power of AI, and upgrade
+              whenever you're ready.
+            </p>
+          </div>
+
+          <div className="pricing-grid">
+
+            {/* FREE / DEMO PLAN */}
+            <article className="pricing-card">
+              <div className="pricing-card__top">
+                <span className="pricing-label">GET STARTED</span>
+                <h3>Demo</h3>
+                <div className="pricing-price">
+                  ₹0 <span>/ forever</span>
+                </div>
+                <p>Explore CareerPrep AI with limited access.</p>
+              </div>
+
+              <ul className="pricing-features">
+                <li>✓ 1 interview report</li>
+                <li>✓ AI match score</li>
+                <li>✓ Technical questions</li>
+                <li>✓ Behavioural questions</li>
+                <li>✓ Personalized preparation plan</li>
+                <li>✓ Limited resume customization</li>
+              </ul>
+
+              <Link
+                to="/register?plan=free"
+                className="btn btn--ghost pricing-button"
+              >
+                Start for free
+              </Link>
+            </article>
+
+            {/* MONTHLY PLAN */}
+            <article className="pricing-card">
+              <div className="pricing-card__top">
+                <span className="pricing-label">FLEXIBLE ACCESS</span>
+                <h3>Monthly Pro</h3>
+                <div className="pricing-price">
+                  ₹199 <span>/ month</span>
+                </div>
+                <p>For consistent interview preparation.</p>
+              </div>
+
+              <ul className="pricing-features">
+                <li>✓ 15 interview reports / month</li>
+                <li>✓ 5 tailored resumes / month</li>
+                <li>✓ Full report history</li>
+                <li>✓ Downloadable reports</li>
+                <li>✓ All preparation features</li>
+                <li>✓ Priority support</li>
+              </ul>
+
+              <Link
+                to="/register?plan=pro&billing=monthly"
+                className="btn btn--ghost pricing-button"
+              >
+                Choose Monthly
+              </Link>
+            </article>
+
+            {/* YEARLY PLAN */}
+            <article className="pricing-card pricing-card--popular">
+              <div className="pricing-popular">BEST VALUE</div>
+
+              <div className="pricing-card__top">
+                <span className="pricing-label">SAVE MORE</span>
+                <h3>Yearly Pro</h3>
+                <div className="pricing-price">
+                  ₹1,499 <span>/ year</span>
+                </div>
+                <p>One year of uninterrupted preparation.</p>
+                <span className="pricing-saving">
+                  Just ₹125 per month
+                </span>
+              </div>
+
+              <ul className="pricing-features">
+                <li>✓ Everything in Monthly Pro</li>
+                <li>✓ 15 interview reports / month</li>
+                <li>✓ 5 tailored resumes / month</li>
+                <li>✓ Full report history</li>
+                <li>✓ Downloadable reports</li>
+                <li>✓ Priority support</li>
+              </ul>
+
+              <Link
+                to="/register?plan=pro&billing=yearly"
+                className="btn btn--solid pricing-button"
+              >
+                Choose Yearly
+              </Link>
+            </article>
+
+          </div>
+
+          <p className="pricing-note">
+            All plans are designed to help you prepare smarter.
+            You can upgrade whenever you need more access.
+          </p>
+        </section>
+
 
         <section className="final">
           <h2>Your next interview starts with a plan.</h2>
-          <Link to={REGISTER_PATH} className="btn btn--solid btn--lg">
-            Create free account
+          <Link
+            to="/register?plan=free"
+            className="btn btn--solid btn--lg"
+          >
+            Start for free
           </Link>
         </section>
       </main>
