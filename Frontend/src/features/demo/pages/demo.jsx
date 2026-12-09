@@ -24,6 +24,7 @@ function Demo() {
             return;
         }
 
+        // loading state enabled
         setError("");
         setIsSubmitting(true);
 
